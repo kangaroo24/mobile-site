@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お問い合わせ | Rakuten Mobile 攻略指令</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ===== お問い合わせページ専用スタイル ===== */
+    .contact-hero {
+      background: linear-gradient(135deg, #1a0000 0%, #330000 100%);
+      color: #fff;
+      padding: 60px 20px 50px;
+      text-align: center;
+    }
+    .contact-hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .contact-hero p {
+      color: rgba(255,255,255,0.8);
+      font-size: 1rem;
+    }
+
+    .contact-section {
+      padding: 60px 0 80px;
+      background: #f5f5f5;
+    }
+
+    .contact-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      padding: 40px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .contact-card h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #BF0000;
+      margin-bottom: 8px;
+    }
+    .contact-card .form-desc {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    label .required {
+      background: #BF0000;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: #333;
+      background: #fafafa;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #BF0000;
+      box-shadow: 0 0 0 3px rgba(191,0,0,0.1);
+      background: #fff;
+    }
+
+    textarea {
+      height: 160px;
+      resize: vertical;
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+
+    .privacy-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #555;
+      line-height: 1.5;
+    }
+    .privacy-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      cursor: pointer;
+      accent-color: #BF0000;
+      flex-shrink: 0;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: #BF0000;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 15px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      box-shadow: 0 4px 15px rgba(191,0,0,0.35);
+      margin-top: 8px;
+    }
+    .btn-submit:hover {
+      background: #E50000;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(191,0,0,0.45);
+    }
+    .btn-submit:active {
+      transform: scale(0.98);
+    }
+    .btn-submit:disabled {
+      background: #ccc;
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* 送信完了メッセージ */
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .success-msg .success-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+    .success-msg h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .success-msg p {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    /* バリデーションエラー */
+    .field-error {
+      color: #BF0000;
+      font-size: 0.8rem;
+      margin-top: 5px;
+      display: none;
+    }
+    .has-error input,
+    .has-error textarea,
+    .has-error select {
+      border-color: #BF0000;
+    }
+    .has-error .field-error {
+      display: block;
+    }
+
+    /* サイドバー情報 */
+    .contact-info {
+      max-width: 680px;
+      margin: 24px auto 0;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      padding: 28px 32px;
+    }
+    .contact-info h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #BF0000;
+      margin-bottom: 12px;
+    }
+    .contact-info ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .contact-info li {
+      font-size: 0.88rem;
+      color: #555;
+      padding-left: 1.2em;
+      position: relative;
+    }
+    .contact-info li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: #BF0000;
+    }
+
+    /* レスポンシブ */
+    @media (max-width: 480px) {
+      .contact-card { padding: 28px 20px; }
+      .contact-info { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== ヘッダー ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo" style="text-decoration:none;">
+        📡 RakutenMobile <span>攻略指令</span>
+      </a>
+      <nav>
+        <a href="index.html" class="lang-btn" style="color:rgba(255,255,255,0.8);">← トップへ戻る</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== ヒーロー ===== -->
+  <div class="contact-hero">
+    <h1>📩 お問い合わせ</h1>
+    <p>ご不明な点・ご質問はお気軽にどうぞ。「知らなかったは通じない、でも聞くのはタダだ！」</p>
+  </div>
+
+  <!-- ===== フォームセクション ===== -->
+  <section class="contact-section">
+    <div class="container">
+
+      <!-- お問い合わせフォーム (Netlify Forms対応) -->
+      <div class="contact-card">
+        <h2>お問い合わせフォーム</h2>
+        <p class="form-desc">
+          プロモーションコードの使い方やRakuten Mobileへの乗り換えについてご質問があれば、
+          下記フォームよりお気軽にお問い合わせください。
+        </p>
+
+        <!-- 送信成功メッセージ (Netlify Formsがリダイレクトする場合はこちらは非表示) -->
+        <div class="success-msg" id="successMsg">
+          <div class="success-icon">✅</div>
+          <h3>送信完了しました！</h3>
+          <p>お問い合わせありがとうございます。内容を確認の上、3営業日以内にご返信いたします。</p>
+          <a href="index.html" class="btn-primary">トップページへ戻る</a>
+        </div>
+
+        <!--
+          Netlify Forms: data-netlify="true" を付けるだけで自動収集される。
+          hidden input "form-name" でフォーム名を Netlify に伝える。
+        -->
+        <form
+          id="contactForm"
+          name="contact"
+          method="POST"
+          data-netlify="true"
+          data-netlify-honeypot="bot-field"
+          novalidate
+        >
+          <!-- Netlify 用隠しフィールド -->
+          <input type="hidden" name="form-name" value="contact">
+
+          <!-- ハニーポット (スパム対策) -->
+          <div style="display:none;">
+            <label>Don't fill this out: <input name="bot-field"></label>
+          </div>
+
+          <!-- お名前 -->
+          <div class="form-group" id="grp-name">
+            <label for="name">
+              お名前 <span class="required">必須</span>
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="例: 山田 太郎"
+              autocomplete="name"
+              required
+            >
+            <p class="field-error" id="err-name">お名前を入力してください。</p>
+          </div>
+
+          <!-- メールアドレス -->
+          <div class="form-group" id="grp-email">
+            <label for="email">
+              メールアドレス <span class="required">必須</span>
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="例: yamada@example.com"
+              autocomplete="email"
+              required
+            >
+            <p class="field-error" id="err-email">有効なメールアドレスを入力してください。</p>
+          </div>
+
+          <!-- 問い合わせカテゴリ -->
+          <div class="form-group" id="grp-category">
+            <label for="category">お問い合わせの種類</label>
+            <select id="category" name="category">
+              <option value="">-- 選択してください --</option>
+              <option value="promo_code">プロモーションコードについて</option>
+              <option value="points">ポイント付与について</option>
+              <option value="how_to_apply">申し込み手順について</option>
+              <option value="plan">料金プランについて</option>
+              <option value="other">その他</option>
+            </select>
+          </div>
+
+          <!-- お問い合わせ内容 -->
+          <div class="form-group" id="grp-message">
+            <label for="message">
+              お問い合わせ内容 <span class="required">必須</span>
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="ご質問・ご要望をできるだけ詳しくご記入ください。"
+              required
+            ></textarea>
+            <p class="field-error" id="err-message">お問い合わせ内容を入力してください。</p>
+          </div>
+
+          <!-- プライバシーポリシー同意 -->
+          <div class="form-group" id="grp-privacy">
+            <label class="privacy-check">
+              <input type="checkbox" id="privacy" name="privacy" required>
+              <span>
+                本サイトは非公式の情報提供サイトです。入力いただいた個人情報は、お問い合わせへの返答目的のみに使用し、第三者に提供しません。上記に同意の上、送信します。
+                <span class="required">必須</span>
+              </span>
+            </label>
+            <p class="field-error" id="err-privacy">同意のチェックを入れてください。</p>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">
+            送信する 📨
+          </button>
+        </form>
+      </div>
+
+      <!-- 補足情報 -->
+      <div class="contact-info">
+        <h3>💡 よくある質問は先にご確認ください</h3>
+        <ul>
+          <li>プロモーションコードの使い方は<a href="index.html#steps">こちら</a>で詳しく解説しています。</li>
+          <li>ポイント付与タイミング・条件については<a href="index.html#faq">FAQセクション</a>をご参照ください。</li>
+          <li>Rakuten Mobileの最新情報は<a href="https://network.mobile.rakuten.co.jp/" target="_blank" rel="noopener">公式サイト</a>でご確認ください。</li>
+          <li>本フォームは非公式です。公式サポートは<a href="https://network.mobile.rakuten.co.jp/support/" target="_blank" rel="noopener">楽天モバイル公式サポート</a>をご利用ください。</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== フッター ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-logo">📡 RakutenMobile 攻略指令</p>
+      <nav class="footer-nav">
+        <a href="contact.html">お問い合わせ</a>
+        <a href="index.html#disclaimer">免責事項</a>
+        <a href="https://network.mobile.rakuten.co.jp/" target="_blank" rel="noopener">公式サイト</a>
+      </nav>
+      <p class="copyright">© 2026 RakutenMobile 攻略指令. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== フォームバリデーション & 送信 ===== */
+    const form = document.getElementById('contactForm');
+
+    function validateField(id, errId, condition) {
+      const grp = document.getElementById('grp-' + id);
+      if (!condition) {
+        grp.classList.add('has-error');
+        return false;
+      }
+      grp.classList.remove('has-error');
+      return true;
+    }
+
+    form.addEventListener('submit', function(e) {
+      let valid = true;
+
+      const name    = document.getElementById('name').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const privacy = document.getElementById('privacy').checked;
+
+      valid &= validateField('name',    'err-name',    name.length > 0);
+      valid &= validateField('email',   'err-email',   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+      valid &= validateField('message', 'err-message', message.length > 0);
+      valid &= validateField('privacy', 'err-privacy', privacy);
+
+      if (!valid) {
+        e.preventDefault();
+        // 最初のエラーフィールドへスクロール
+        const firstErr = form.querySelector('.has-error');
+        if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      // Netlify Forms のデフォルト送信 (e.preventDefault() しない) で
+      // Netlify が自動的に処理する。
+      // ローカルで確認したい場合は以下のコメントを外してください:
+      /*
+      e.preventDefault();
+      document.getElementById('contactForm').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+      */
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = '送信中... ⏳';
+    });
+
+    // リアルタイムバリデーション（フォーカスアウト時）
+    ['name', 'email', 'message'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('blur', () => {
+        if (id === 'email') {
+          validateField(id, 'err-' + id, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+        } else {
+          validateField(id, 'err-' + id, el.value.trim().length > 0);
+        }
+      });
+    });
+    document.getElementById('privacy').addEventListener('change', function() {
+      validateField('privacy', 'err-privacy', this.checked);
+    });
+  </script>
+</body>
+</html>

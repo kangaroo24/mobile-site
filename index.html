@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rakuten Mobile | 14,000ポイント獲得キャンペーン</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== ヘッダー / 言語切替 ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="site-logo">📡 RakutenMobile <span>攻略指令基地 -宙(そら)からの最強通信、ポイントを掴みとれ-</span></div>
+      <nav class="lang-switcher" aria-label="言語切替">
+        <button class="lang-btn active" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="ko">한국어</button>
+        <button class="lang-btn" data-lang="zh">中文</button>
+        <button class="lang-btn" data-lang="vi">Tiếng Việt</button>
+        <button class="lang-btn" data-lang="hi">हिन्दी</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== ヒーローセクション (シャア・レッド) ===== -->
+  <section class="hero">
+    <!-- ガンダムカラーストライプ装飾 -->
+    <div class="gundam-stripe hero-stripe" aria-hidden="true">
+      <span class="gs-white"></span><span class="gs-blue"></span><span class="gs-red"></span><span class="gs-yellow"></span>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="hero-quote char-quote" data-i18n="hero_quote">
+          「認めたくないものだな、<br>自分自身の<em>通信費の過ち</em>というものを」
+        </p>
+        <h1 class="hero-title" data-i18n="hero_title">
+          14,000ポイント獲得！<br>
+          Rakuten Mobileで<br>
+          <span class="highlight">通信を制圧せよ！</span>
+        </h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          楽天社員のプロモーションリンクを使えば、誰よりもお得に契約できる。<br>
+          楽天モバイルは伊達じゃない！
+        </p>
+
+        <!-- プロモーションリンク + QR -->
+        <div class="promo-box">
+          <p class="promo-label" data-i18n="promo_label">🎁 プロモーションリンク</p>
+          <div class="promo-code-wrap">
+            <a class="promo-code promo-url" id="promoCode" href="https://r10.to/hFGpN5" target="_blank" rel="noopener">
+              https://r10.to/hFGpN5
+            </a>
+            <button class="btn-copy" id="copyBtn" onclick="copyPromoCode()" data-i18n="copy_btn">コピー</button>
+          </div>
+          <p class="copy-msg" id="copyMsg" data-i18n="copy_msg">コピーしました！</p>
+          <div class="qr-wrap">
+            <div class="qr-inner">
+              <img
+                src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fr10.to%2FhFGpN5&color=BF0000&bgcolor=FFFFFF&qzone=2"
+                alt="申込QRコード"
+                class="qr-img"
+                width="150" height="150"
+              >
+              <p class="qr-caption" data-i18n="qr_caption">スマホで読み取り → そのまま申込</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://r10.to/hFGpN5" target="_blank" rel="noopener" class="btn-primary" data-i18n="cta_btn">
+          今すぐ申し込む →
+        </a>
+      </div>
+
+      <div class="hero-image">
+        <!-- RX-78 カラー SVGロボット -->
+        <img src="robot-hero.png" alt="オリジナルロボット"
+             onerror="this.style.display='none'; document.getElementById('robot-placeholder').style.display='flex';">
+        <div id="robot-placeholder" class="robot-placeholder">
+          <div class="robot-svg">
+            <svg viewBox="0 0 200 330" xmlns="http://www.w3.org/2000/svg" width="200" height="330">
+              <!-- V字アンテナ (ゴールド) -->
+              <polygon points="100,4 87,32 94,32" fill="#FFD700"/>
+              <polygon points="100,4 113,32 106,32" fill="#FFD700"/>
+              <line x1="100" y1="4" x2="100" y2="34" stroke="#FFD700" stroke-width="3"/>
+              <!-- 頭部 (ホワイト) -->
+              <rect x="63" y="34" width="74" height="50" rx="7" fill="#EBEBEB"/>
+              <!-- バイザー (ガンダムブルー) -->
+              <rect x="68" y="44" width="64" height="16" rx="4" fill="#1B4FA8"/>
+              <!-- バイザー光沢 -->
+              <rect x="70" y="46" width="20" height="5" rx="2" fill="rgba(255,255,255,0.4)"/>
+              <!-- 顎アクセント (レッド) -->
+              <rect x="75" y="68" width="50" height="10" rx="3" fill="#BF0000"/>
+              <!-- 首 -->
+              <rect x="86" y="84" width="28" height="10" rx="3" fill="#AAAAAA"/>
+              <!-- 胴体 (ホワイト) -->
+              <rect x="46" y="94" width="108" height="80" rx="7" fill="#E8E8E8"/>
+              <!-- 胸部センター (ブルー) -->
+              <rect x="68" y="100" width="64" height="52" rx="4" fill="#1B4FA8"/>
+              <!-- コアファイター (イエロー三角) -->
+              <polygon points="100,112 87,134 113,134" fill="#FFD700"/>
+              <!-- 左肩 (レッド) -->
+              <rect x="6" y="88" width="40" height="28" rx="9" fill="#BF0000"/>
+              <!-- 右肩 (レッド) -->
+              <rect x="154" y="88" width="40" height="28" rx="9" fill="#BF0000"/>
+              <!-- 左腕 (ホワイト) -->
+              <rect x="12" y="116" width="30" height="58" rx="7" fill="#E8E8E8"/>
+              <!-- 左肘ガード (ブルー) -->
+              <rect x="10" y="145" width="34" height="14" rx="4" fill="#1B4FA8"/>
+              <!-- 左手 (グレー) -->
+              <rect x="10" y="170" width="34" height="18" rx="6" fill="#999"/>
+              <!-- 右腕 (ホワイト) -->
+              <rect x="158" y="116" width="30" height="58" rx="7" fill="#E8E8E8"/>
+              <!-- 右肘ガード (ブルー) -->
+              <rect x="156" y="145" width="34" height="14" rx="4" fill="#1B4FA8"/>
+              <!-- 右手 (グレー) -->
+              <rect x="156" y="170" width="34" height="18" rx="6" fill="#999"/>
+              <!-- 腰部 (ブルー) -->
+              <rect x="50" y="174" width="100" height="18" rx="4" fill="#1B4FA8"/>
+              <!-- フロントスカート中央 (レッド) -->
+              <rect x="80" y="192" width="40" height="20" rx="4" fill="#BF0000"/>
+              <!-- サイドスカート左 (ブルー) -->
+              <rect x="42" y="192" width="34" height="18" rx="4" fill="#1B4FA8"/>
+              <!-- サイドスカート右 (ブルー) -->
+              <rect x="124" y="192" width="34" height="18" rx="4" fill="#1B4FA8"/>
+              <!-- 左太もも (ホワイト) -->
+              <rect x="54" y="210" width="38" height="44" rx="6" fill="#E8E8E8"/>
+              <!-- 左膝 (ブルー) -->
+              <rect x="50" y="250" width="46" height="14" rx="4" fill="#1B4FA8"/>
+              <!-- 左スネ (ホワイト) -->
+              <rect x="54" y="264" width="38" height="36" rx="5" fill="#E8E8E8"/>
+              <!-- 左フット (ブルー) -->
+              <rect x="46" y="296" width="54" height="16" rx="6" fill="#1B4FA8"/>
+              <!-- 右太もも (ホワイト) -->
+              <rect x="108" y="210" width="38" height="44" rx="6" fill="#E8E8E8"/>
+              <!-- 右膝 (ブルー) -->
+              <rect x="104" y="250" width="46" height="14" rx="4" fill="#1B4FA8"/>
+              <!-- 右スネ (ホワイト) -->
+              <rect x="108" y="264" width="38" height="36" rx="5" fill="#E8E8E8"/>
+              <!-- 右フット (ブルー) -->
+              <rect x="100" y="296" width="54" height="16" rx="6" fill="#1B4FA8"/>
+            </svg>
+          </div>
+          <p class="robot-caption" data-i18n="robot_caption">節約戦士よ、今こそ立ち上がれ！</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ガンダムカラー区切りライン -->
+  <div class="gundam-stripe divider-stripe" aria-hidden="true">
+    <span class="gs-white"></span><span class="gs-blue"></span><span class="gs-red"></span><span class="gs-yellow"></span>
+  </div>
+
+  <!-- ===== メリットセクション ===== -->
+  <section class="benefits" id="benefits">
+    <div class="container">
+      <h2 class="section-title" data-i18n="benefits_title">Rakuten Mobileのメリット</h2>
+      <p class="section-sub" data-i18n="benefits_sub">「エゴだよそれは！高い通信料を払い続けるのは！」</p>
+      <div class="benefits-grid">
+        <div class="benefit-card bc-red">
+          <div class="benefit-icon">💰</div>
+          <h3 data-i18n="b1_title">圧倒的コスパ</h3>
+          <p data-i18n="b1_desc">最強プランなら月額3,278円（税込）で無制限データ通信。他社より数千円お得になる場合も。</p>
+        </div>
+        <div class="benefit-card bc-gold">
+          <div class="benefit-icon">⭐</div>
+          <h3 data-i18n="b2_title">楽天ポイント還元</h3>
+          <p data-i18n="b2_desc">毎月の利用でポイントが貯まり、楽天市場などで使える。プロモーションリンク利用で最大14,000ポイント！</p>
+        </div>
+        <div class="benefit-card bc-blue">
+          <div class="benefit-icon">📶</div>
+          <h3 data-i18n="b3_title">楽天回線エリア拡大中</h3>
+          <p data-i18n="b3_desc">全国の人口カバー率向上中。楽天回線エリア外はパートナー回線でカバー。</p>
+        </div>
+        <div class="benefit-card bc-blue">
+          <div class="benefit-icon">📞</div>
+          <h3 data-i18n="b4_title">Rakuten Linkで通話無料</h3>
+          <p data-i18n="b4_desc">Rakuten Linkアプリを使えば国内通話が何分でも無料（一部対象外番号あり）。</p>
+        </div>
+        <div class="benefit-card bc-char">
+          <div class="benefit-icon">🔒</div>
+          <h3 data-i18n="b5_title">縛りなし</h3>
+          <p data-i18n="b5_desc">契約期間の縛りなし。解約金なし。いつでも気軽に解約できる安心感。</p>
+        </div>
+        <div class="benefit-card bc-gold">
+          <div class="benefit-icon">🎁</div>
+          <h3 data-i18n="b6_title">14,000ポイント特典</h3>
+          <p data-i18n="b6_desc">社員プロモーションリンクを利用した新規契約で、もれなく14,000ポイントをプレゼント！</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ガンダムカラー区切りライン -->
+  <div class="gundam-stripe divider-stripe" aria-hidden="true">
+    <span class="gs-yellow"></span><span class="gs-red"></span><span class="gs-blue"></span><span class="gs-white"></span>
+  </div>
+
+  <!-- ===== 名言の間 ===== -->
+  <section class="quote-wall" id="quotes">
+    <div class="container">
+      <h2 class="section-sub qw-sub" data-i18n="quotes_sub">「戦場の哲学者たちが語るかもしれない、通信費の真実」</h2>
+
+      <div class="quote-grid">
+
+        <!-- シャア・アズナブル -->
+        <div class="quote-card qc-char">
+          <div class="qc-header">
+            <span class="qc-icon">🔴</span>
+            <span class="qc-name">S-san</span>
+          </div>
+          <p class="qc-remix" data-i18n="qc_char">「認めたくないものだな、自分自身の<em>通信費の過ち</em>というものを」</p>
+        </div>
+
+        <!-- ギレン・ザビ -->
+        <div class="quote-card qc-zeon">
+          <div class="qc-header">
+            <span class="qc-icon">⚫</span>
+            <span class="qc-name">G-san</span>
+          </div>
+          <p class="qc-remix" data-i18n="qc_zeon">「せっかく下がった<em>通信費</em>です。楽天モバイルを選んだ賢者が残るでしょう」</p>
+        </div>
+
+        <!-- ガルマ・ザビ -->
+        <div class="quote-card qc-garma">
+          <div class="qc-header">
+            <span class="qc-icon">🔵</span>
+            <span class="qc-name">G-san</span>
+          </div>
+          <p class="qc-remix" data-i18n="qc_garma">「はかったな！楽天モバイル！……<em>14,000ポイント</em>という罠なら、喜んで落ちてやる！」</p>
+        </div>
+
+        <!-- アムロ・レイ -->
+        <div class="quote-card qc-amuro">
+          <div class="qc-header">
+            <span class="qc-icon">⚪</span>
+            <span class="qc-name">A-san</span>
+          </div>
+          <p class="qc-remix" data-i18n="qc_amuro">「僕には<em>節約できる理由</em>があるんだ！..,契約します！」</p>
+        </div>
+
+        <!-- ブライト・ノア -->
+        <div class="quote-card qc-bright">
+          <div class="qc-header">
+            <span class="qc-icon">🟢</span>
+            <span class="qc-name">B-san</span>
+          </div>
+          <p class="qc-remix" data-i18n="qc_bright">「<em>損したことのない人間</em>に、節約の喜びは分からない！さっさと乗り換えろ！」</p>
+        </div>
+
+        <!-- ランバ・ラル -->
+        <div class="quote-card qc-ral">
+          <div class="qc-header">
+            <span class="qc-icon">🔷</span>
+            <span class="qc-name">L-san</span>
+          </div>
+          <p class="qc-remix" data-i18n="qc_ral">「これが<em>プロモーションリンクの有無</em>が、節約の決定的差であることを教えてやる！」</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ガンダムカラー区切りライン -->
+  <div class="gundam-stripe divider-stripe" aria-hidden="true">
+    <span class="gs-white"></span><span class="gs-blue"></span><span class="gs-red"></span><span class="gs-yellow"></span>
+  </div>
+
+  <!-- ===== 申し込み手順セクション (連邦軍ブルー) ===== -->
+  <section class="steps" id="steps">
+    <div class="container">
+      <h2 class="section-title" data-i18n="steps_title">プロモーションリンクの使い方</h2>
+      <p class="section-sub" data-i18n="steps_sub">「これが若さか…いや、これが賢さだ。」迷わず進め！</p>
+
+      <div class="steps-tab">
+        <button class="tab-btn active" onclick="switchTab('online')" id="tab-online" data-i18n="tab_online">🖥 ウェブで申し込む</button>
+        <button class="tab-btn" onclick="switchTab('store')" id="tab-store" data-i18n="tab_store">🏪 店舗で申し込む</button>
+      </div>
+
+      <!-- オンライン手順 -->
+      <div class="steps-content active" id="steps-online">
+        <ol class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h4 data-i18n="online_s1_title">プロモーションリンクをタップ or コピー</h4>
+              <p data-i18n="online_s1_desc">このページ上部のリンクをそのまま開くか、コピーしてブラウザに貼り付けてください。QRコードをスマホで読み取るのが一番簡単です。</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h4 data-i18n="online_s2_title">楽天モバイルの申し込みページへ自動遷移</h4>
+              <p data-i18n="online_s2_desc">リンクを開くと、プロモーション特典が適用された状態で<a href="https://r10.to/hFGpN5" target="_blank" rel="noopener">楽天モバイル申し込みページ</a>が開きます。</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h4 data-i18n="online_s3_title">楽天IDでログイン（または新規登録）</h4>
+              <p data-i18n="online_s3_desc">楽天アカウントをお持ちでない場合は、先に無料登録してください。</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <h4 data-i18n="online_s4_title">プランを選択して申し込み</h4>
+              <p data-i18n="online_s4_desc">プロモーション特典が適用されていることを確認したうえでプランを選択し、申し込みを進めてください。</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <h4 data-i18n="online_s5_title">本人確認・支払い情報を入力</h4>
+              <p data-i18n="online_s5_desc">運転免許証またはマイナンバーカードで本人確認。クレジットカードまたはデビットカードを登録。</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">6</div>
+            <div class="step-body">
+              <h4 data-i18n="online_s6_title">SIM・端末受け取り</h4>
+              <p data-i18n="online_s6_desc">eSIMなら即日開通。物理SIMは自宅に郵送されます。完了後、ポイントが付与されます！</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- 店舗手順 -->
+      <div class="steps-content" id="steps-store">
+        <ol class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h4 data-i18n="store_s1_title">プロモーションリンクをメモ or スクショ</h4>
+              <p data-i18n="store_s1_desc">このページのQRコードをスクリーンショットするか、URLをメモしておいて来店時に提示できるようにしてください。</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h4 data-i18n="store_s2_title">最寄りの楽天モバイルショップへ</h4>
+              <p data-i18n="store_s2_desc"><a href="https://network.mobile.rakuten.co.jp/shop/" target="_blank" rel="noopener">ショップ検索ページ</a>から最寄り店舗を確認。</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h4 data-i18n="store_s3_title">本人確認書類を持参</h4>
+              <p data-i18n="store_s3_desc">運転免許証、マイナンバーカード、またはパスポート。支払用カードもお忘れなく。</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <h4 data-i18n="store_s4_title">スタッフにリンクを見せる</h4>
+              <p data-i18n="store_s4_desc">「プロモーションリンクがあります」とスタッフに申告し、リンクまたはQRを提示してください。</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <h4 data-i18n="store_s5_title">その場でSIM受け取り・開通</h4>
+              <p data-i18n="store_s5_desc">店舗なら即日開通が可能。スタッフが丁寧にサポートしてくれます。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQセクション ===== -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <h2 class="section-title" data-i18n="faq_title">よくある質問</h2>
+      <p class="section-sub" data-i18n="faq_sub">「知らなかったとは言わせないぞ！」</p>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span data-i18n="faq_q1">プロモーションリンクはいつ使えばいいですか？</span>
+            <span class="faq-icon">＋</span>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq_a1">このページのリンクを開いた状態で申し込み手続きを進めることで、自動的にプロモーション特典が適用されます。一度リンクを閉じてしまった場合は、再度このページからリンクを開き直してください。</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span data-i18n="faq_q2">14,000ポイントはいつ付与されますか？</span>
+            <span class="faq-icon">＋</span>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq_a2">キャンペーンの条件や時期によって付与時期が異なります。申し込み完了後、概ね数週間〜翌月末に楽天ポイントとして付与されることが多いです。詳細は公式サイトのキャンペーンページをご確認ください。</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span data-i18n="faq_q3">楽天IDを持っていなくても申し込めますか？</span>
+            <span class="faq-icon">＋</span>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq_a3">楽天モバイルの契約には楽天IDが必要です。事前に楽天市場などで無料のアカウント登録をしてから申し込み手続きをお進めください。</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span data-i18n="faq_q4">今使っている電話番号を引き継げますか？</span>
+            <span class="faq-icon">＋</span>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq_a4">はい、MNP（携帯電話番号ポータビリティ）を利用することで現在の番号を引き継げます。現在の契約会社でMNP予約番号を取得してから申し込み手続きをしてください。</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span data-i18n="faq_q5">このプロモーションリンクは複数人が使えますか？</span>
+            <span class="faq-icon">＋</span>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq_a5">はい、同じリンクをご家族・お友達にも紹介できます！それぞれの方がこのリンクから新規申し込みをすることで、それぞれ特典が適用されます。ぜひシェアしてください！</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span data-i18n="faq_q6">eSIMと物理SIMどちらがおすすめですか？</span>
+            <span class="faq-icon">＋</span>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq_a6">eSIM対応端末であればeSIMが即日開通で便利です。eSIM非対応の端末をお使いの場合は物理SIMを選択してください。iPhoneはXS以降、AndroidはメーカーによってeSIM対応状況が異なります。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTAバナー ===== -->
+  <section class="cta-banner">
+    <div class="container">
+      <p class="cta-quote">「楽天モバイルは伊達じゃない！」</p>
+      <h2 data-i18n="cta_title">今すぐリンクを開いて<br>14,000ポイントをゲットしよう！</h2>
+      <div class="cta-code-wrap">
+        <a class="promo-code promo-url" id="promoCode2" href="https://r10.to/hFGpN5" target="_blank" rel="noopener">
+          https://r10.to/hFGpN5
+        </a>
+        <button class="btn-copy" onclick="copyPromoCode2()" data-i18n="copy_btn">コピー</button>
+      </div>
+      <p class="copy-msg" id="copyMsg2" data-i18n="copy_msg">コピーしました！</p>
+      <a href="https://r10.to/hFGpN5" target="_blank" rel="noopener" class="btn-primary large" data-i18n="cta_btn">
+        今すぐ申し込む →
+      </a>
+    </div>
+  </section>
+
+  <!-- ガンダムカラー区切りライン -->
+  <div class="gundam-stripe divider-stripe" aria-hidden="true">
+    <span class="gs-white"></span><span class="gs-blue"></span><span class="gs-red"></span><span class="gs-yellow"></span>
+  </div>
+
+  <!-- ===== About Widget (固定サイドパネル) ===== -->
+  <div class="about-widget" id="aboutWidget">
+    <button class="awt-tab" onclick="toggleAboutWidget()" aria-expanded="false" aria-controls="awtPanel">
+      <span class="awt-icon">🤖</span>
+      <span class="awt-label" data-i18n="about_tab_label">制作者について</span>
+    </button>
+    <div class="awt-panel" id="awtPanel" role="region">
+      <div class="awt-inner">
+        <div class="awt-robot-wrap">
+          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" width="56" height="56">
+            <circle cx="40" cy="40" r="38" fill="#E8E8E8" stroke="#1B4FA8" stroke-width="3"/>
+            <rect x="25" y="22" width="30" height="24" rx="4" fill="#1B4FA8"/>
+            <rect x="28" y="26" width="10" height="7" rx="2" fill="#FFD700"/>
+            <rect x="42" y="26" width="10" height="7" rx="2" fill="#FFD700"/>
+            <rect x="30" y="38" width="20" height="4" rx="2" fill="#BF0000"/>
+            <line x1="40" y1="14" x2="40" y2="22" stroke="#FFD700" stroke-width="2"/>
+            <circle cx="40" cy="13" r="3" fill="#FFD700"/>
+            <rect x="20" y="46" width="40" height="20" rx="4" fill="#E8E8E8" stroke="#1B4FA8" stroke-width="1.5"/>
+            <text x="40" y="60" text-anchor="middle" font-size="10" fill="#BF0000" font-weight="bold">楽天</text>
+          </svg>
+          <span class="awt-badge" data-i18n="about_badge">🤖 ガンダム履行中の楽天社員が制作</span>
+        </div>
+        <h3 class="awt-tagline" data-i18n="about_tagline">「このサイトは本物です。そしてガンダム愛も本物です。」</h3>
+        <ul class="awt-profile">
+          <li data-i18n="about_work">🏢 <strong>所属:</strong> 楽天グループ勤務中</li>
+          <li data-i18n="about_hobby1">☕ <strong>趣味①:</strong> コーヒーを飲むこと</li>
+          <li data-i18n="about_hobby2">🥃 <strong>趣味②:</strong> ウィスキーをオレンジジュースで割ること</li>
+          <li data-i18n="about_hobby3">🤖 <strong>趣味③:</strong> ガンダムを見ること（一年戦争とグリプス戦役が特に好き）</li>
+        </ul>
+        <p class="awt-message" data-i18n="about_message">
+          「このサイト、怪しいな…本物か？」と思った方、ご安心ください。<br>
+          -今の私は楽天社員だ。それ以上でも以下でもない-<br>
+          本物の楽天社員ですプロモーションリンクは本物です。14,000ポイントも本物です。<br><br>
+          <em>「本物か！と問われれば、確かめてみればわかる」</em>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== フッター ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-logo">📡 RakutenMobile 攻略指令基地</p>
+      <nav class="footer-nav">
+        <a href="contact.html" data-i18n="footer_contact">お問い合わせ</a>
+        <a href="#disclaimer" data-i18n="footer_disclaimer">免責事項</a>
+        <a href="https://network.mobile.rakuten.co.jp/" target="_blank" rel="noopener" data-i18n="footer_official">公式サイト</a>
+        <a href="#" onclick="toggleAboutWidget(); return false;" data-i18n="footer_about">制作者について</a>
+      </nav>
+      <div id="disclaimer" class="disclaimer">
+        <p data-i18n="disclaimer_text">
+          本サイトは楽天グループ社員による非公式の情報提供サイトです。掲載情報は作成時点のものであり、最新情報は<a href="https://network.mobile.rakuten.co.jp/" target="_blank" rel="noopener">公式サイト</a>をご確認ください。ポイント付与条件・キャンペーン内容は予告なく変更される場合があります。機動戦士ガンダムはサンライズの著作物です。本サイトはファンによる非公式コンテンツです。
+        </p>
+      </div>
+      <p class="copyright" data-i18n="copyright">© 2026 RakutenMobile 攻略指令. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
